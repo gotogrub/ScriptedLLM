@@ -5,6 +5,7 @@ KB = {
     "products": [
         {"id": "SKU001", "name": "Laptop", "price": 89990, "forbidden_claims": ["best in class"]},
     ],
+    "delivery": {"standard": "3-7 days", "free_from": 5000, "express_price": 500},
 }
 
 
@@ -31,4 +32,16 @@ def test_forbidden_claim():
 def test_no_numbers_is_valid():
     validator = OutputValidator()
     result = validator.validate("We have great laptops available.", KB, "product")
+    assert result.valid
+
+
+def test_delivery_numbers_are_valid():
+    validator = OutputValidator()
+    result = validator.validate("Free delivery for orders over 5000.", KB, "delivery")
+    assert result.valid
+
+
+def test_short_numbers_ignored():
+    validator = OutputValidator()
+    result = validator.validate("We have 3 laptops and 16GB RAM.", KB, "product")
     assert result.valid

@@ -32,18 +32,24 @@ class OutputValidator:
         return ValidationResult(valid=True, response=response)
 
     def _check_prices(self, response: str, kb: dict) -> list[str]:
-        """Flag any number in the response that looks like a price but doesn't match the KB."""
+        """
+        flag any number in the response that looks like a price but doesn't match the KB
+        looks stupid, but works
+        """
         import re
 
         violations = []
-        kb_prices = set()
+        kb_numbers = set()
         for product in kb.get("products", []):
             if "price" in product:
-                kb_prices.add(str(product["price"]))
+                kb_numbers.add(str(product["price"]))
+        for key, val in kb.get("delivery", {}).items():
+            for n in re.findall(r"\d+", str(val)):
+                kb_numbers.add(n)
 
-        numbers = re.findall(r"\b\d{3,}\b", response)
+        numbers = re.findall(r"\b\d{4,}\b", response)
         for num in numbers:
-            if num not in kb_prices and int(num) > 100:
+            if num not in kb_numbers:
                 violations.append(f"Price-like number '{num}' not found in knowledge base")
 
         return violations

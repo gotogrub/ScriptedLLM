@@ -20,6 +20,10 @@ def load_knowledge(path: str | Path) -> KnowledgeBase:
     elif path.suffix == ".json":
         data = json.loads(text)
     else:
+        '''
+        todo add .md and other file formats
+        and maybe create a parser
+        '''
         raise ValueError(f"Unsupported knowledge file format: {path.suffix}")
 
     return KnowledgeBase(data=data or {})
