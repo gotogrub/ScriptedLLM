@@ -1,0 +1,81 @@
+name: "Shop Assistant"
+initial_state: greeting
+
+llm:
+  provider: ollama
+  model: llama3.2
+
+knowledge_base: knowledge.yaml
+
+variables:
+  shop_name: "TechStore"
+
+states:
+  greeting:
+    message: "Hello! I'm the assistant for {shop_name}. How can I help you today?"
+    transitions:
+      - intent: ask_product
+        target: product_search
+      - intent: ask_price
+        target: price_check
+      - intent: ask_delivery
+        target: delivery_info
+      - intent: other
+        target: fallback
+
+  product_search:
+    action: search_knowledge_base
+    message_template: "Here's what I found: {results}"
+    allowed_facts: [products]
+    transitions:
+      - intent: ask_price
+        target: price_check
+      - intent: ask_delivery
+        target: delivery_info
+      - intent: back
+        target: greeting
+      - intent: other
+        target: fallback
+
+  price_check:
+    action: search_knowledge_base
+    allowed_facts: [products]
+    transitions:
+      - intent: ask_product
+        target: product_search
+      - intent: ask_delivery
+        target: delivery_info
+      - intent: back
+        target: greeting
+      - intent: other
+        target: fallback
+
+  delivery_info:
+    action: search_knowledge_base
+    allowed_facts: [delivery]
+    transitions:
+      - intent: ask_product
+        target: product_search
+      - intent: ask_price
+        target: price_check
+      - intent: back
+        target: greeting
+      - intent: other
+        target: fallback
+
+  fallback:
+    message: "I can only help with products, prices, and delivery at {shop_name}. Would you like to know about any of these?"
+    transitions:
+      - intent: ask_product
+        target: product_search
+      - intent: ask_price
+        target: price_check
+      - intent: ask_delivery
+        target: delivery_info
+      - intent: other
+        target: greeting
+
+constraints:
+  - never_promise_discounts_not_in_kb
+  - never_discuss_competitors
+  - never_make_up_product_features

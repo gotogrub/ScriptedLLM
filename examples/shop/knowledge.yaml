@@ -1,0 +1,44 @@
+products:
+  - id: "SKU001"
+    name: "Laptop XYZ Pro"
+    price: 89990
+    specs:
+      cpu: "Intel i7-12700H"
+      ram: "16GB"
+      storage: "512GB SSD"
+    in_stock: true
+    allowed_claims:
+      - "Great for work and gaming"
+      - "2 year warranty"
+    forbidden_claims: []
+
+  - id: "SKU002"
+    name: "Laptop ABC Lite"
+    price: 54990
+    specs:
+      cpu: "Intel i5-1235U"
+      ram: "8GB"
+      storage: "256GB SSD"
+    in_stock: true
+    allowed_claims:
+      - "Perfect for students"
+      - "1 year warranty"
+    forbidden_claims: []
+
+  - id: "SKU003"
+    name: "Monitor UltraWide 34"
+    price: 42990
+    specs:
+      size: "34 inch"
+      resolution: "3440x1440"
+      panel: "IPS"
+    in_stock: false
+    allowed_claims:
+      - "Great for multitasking"
+    forbidden_claims: []
+
+delivery:
+  standard: "3-7 business days"
+  express: "1-2 business days"
+  free_from: 5000
+  express_price: 500
